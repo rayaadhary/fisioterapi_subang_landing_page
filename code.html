@@ -1,0 +1,985 @@
+<!doctype html>
+
+<html class="light" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Fisioterapi - Pulihkan Gerakan</title>
+        <!-- Fonts -->
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link
+            crossorigin=""
+            href="https://fonts.gstatic.com"
+            rel="preconnect"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap"
+            rel="stylesheet"
+        />
+        <!-- Material Symbols -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+            rel="stylesheet"
+        />
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <!-- Theme Config -->
+        <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#13ec5b",
+                            "background-light": "#f6f8f6",
+                            "background-dark": "#102216",
+                            "text-main": "#111813",
+                        },
+                        fontFamily: {
+                            display: ["Manrope", "sans-serif"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "0.25rem",
+                            lg: "0.5rem",
+                            xl: "0.75rem",
+                            full: "9999px",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            /* Custom Dot Pattern */
+            .dot-pattern {
+                background-image: radial-gradient(
+                    #13ec5b 1.5px,
+                    transparent 1.5px
+                );
+                background-size: 24px 24px;
+            }
+        </style>
+    </head>
+    <body
+        class="font-display bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 overflow-x-hidden antialiased"
+    >
+        <!-- Navigation -->
+        <header
+            class="sticky top-0 z-50 w-full border-b border-[#f0f4f2] dark:border-white/10 bg-white/90 dark:bg-background-dark/90 backdrop-blur-md"
+        >
+            <div
+                class="px-4 md:px-10 py-3 flex items-center justify-between max-w-7xl mx-auto"
+            >
+                <div
+                    class="flex items-center gap-3 text-text-main dark:text-white"
+                >
+                    <div
+                        class="size-8 flex items-center justify-center bg-primary rounded-lg text-background-dark"
+                    >
+                        <span class="material-symbols-outlined"
+                            >vital_signs</span
+                        >
+                    </div>
+                    <h2
+                        class="text-lg font-bold leading-tight tracking-[-0.015em]"
+                    >
+                        Fisioterapi - Subang
+                    </h2>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <nav class="flex gap-6">
+                        <a
+                            class="text-sm font-medium hover:text-primary transition-colors"
+                            href="#services"
+                            >Layanan</a
+                        >
+                        <a
+                            class="text-sm font-medium hover:text-primary transition-colors"
+                            href="#about"
+                            >Tentang Kami</a
+                        >
+                        <a
+                            class="text-sm font-medium hover:text-primary transition-colors"
+                            href="#testimonials"
+                            >Testimoni</a
+                        >
+                    </nav>
+                    <button
+                        class="flex items-center justify-center rounded-lg h-10 px-5 bg-primary hover:bg-primary/90 transition-colors text-background-dark text-sm font-bold"
+                    >
+                        Reservasi
+                    </button>
+                </div>
+                <!-- Mobile Menu Icon -->
+                <button class="md:hidden text-text-main dark:text-white">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </header>
+        <!-- Hero Section -->
+        <section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
+            <!-- Decorative Background Pattern -->
+            <div
+                class="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-10 pointer-events-none"
+            >
+                <svg
+                    fill="none"
+                    height="100%"
+                    viewbox="0 0 400 400"
+                    width="100%"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M50 50 L350 350 M350 50 L50 350"
+                        stroke="currentColor"
+                        stroke-width="1"
+                    ></path>
+                    <circle class="fill-primary" cx="50" cy="50" r="4"></circle>
+                    <circle
+                        class="fill-primary"
+                        cx="350"
+                        cy="350"
+                        r="4"
+                    ></circle>
+                    <circle
+                        class="fill-primary"
+                        cx="350"
+                        cy="50"
+                        r="4"
+                    ></circle>
+                    <circle
+                        class="fill-primary"
+                        cx="50"
+                        cy="350"
+                        r="4"
+                    ></circle>
+                    <circle
+                        class="fill-primary"
+                        cx="200"
+                        cy="200"
+                        r="8"
+                    ></circle>
+                </svg>
+            </div>
+            <div class="px-4 md:px-10 max-w-7xl mx-auto">
+                <div
+                    class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20"
+                >
+                    <div class="flex-1 flex flex-col gap-8">
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="block w-12 h-[2px] bg-primary"
+                                ></span>
+                                <span
+                                    class="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400"
+                                    >Terapi Holistik</span
+                                >
+                            </div>
+                            <h1
+                                class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-text-main dark:text-white"
+                            >
+                                Kembalikan Gerak Tubuh, <br />
+                                <span class="relative inline-block">
+                                    <span class="relative z-10"
+                                        >Raih Kembali Hidup Anda</span
+                                    >
+                                    <span
+                                        class="absolute bottom-1 left-0 w-full h-3 bg-primary/30 -rotate-1 -z-0"
+                                    ></span>
+                                </span>
+                            </h1>
+                            <p
+                                class="text-lg text-gray-600 dark:text-gray-300 max-w-xl leading-relaxed"
+                            >
+                                Rasakan pendekatan fisioterapi berbasis sains.
+                                Kami menghubungkan solusi pemulihan dengan
+                                penanganan personal yang dirancang agar Anda
+                                dapat bergerak bebas kembali.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button
+                                class="flex items-center justify-center rounded-lg h-12 px-6 bg-primary text-background-dark text-base font-bold hover:bg-[#0fd650] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)] active:translate-y-[2px] active:shadow-none"
+                            >
+                                Konsultasi Sekarang
+                            </button>
+                            <button
+                                class="flex items-center justify-center rounded-lg h-12 px-6 border border-gray-200 dark:border-gray-700 bg-white dark:bg-white/5 text-text-main dark:text-white text-base font-bold hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
+                            >
+                                Lihat Layanan
+                            </button>
+                        </div>
+                        <div
+                            class="flex items-center gap-6 pt-4 text-sm text-gray-500 dark:text-gray-400"
+                        >
+                            <div class="flex -space-x-3">
+                                <div
+                                    class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 bg-cover bg-center"
+                                    data-alt="Portrait of a happy patient"
+                                    style="
+                                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBvBTXMGDpfztGWisFMsK8KCJ1d17744eGSLuFwPY5nEFXTNVx4vI5IkcZg6xAQW36oT8gs0I-9vWBeLqtB-xkkYtQKCQhLU1hrtpbnQUf_axSmRCHlOzqUMMOIb6MulXNOVvEss8YdV72Z-YeKw03qEIRe-je4DXaU846UV8ay7aZ5zQPUn160fsxQvDKW919tPKp3WjH3ydW6VrwpV1XNq6OrbZmZbwpVY1Oa_ovqprkvnGUBS5pygBdITKgYRp6fN4P8r7R_VRrh&quot;);
+                                    "
+                                ></div>
+                                <div
+                                    class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 bg-cover bg-center"
+                                    data-alt="Portrait of a smiling man"
+                                    style="
+                                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBev3mn4DpZxDBrUCwinJ6uUc2Kc8U432Y8iRlJJkfOdrot3INmOtIUvNQljkofmoWxiu3oFD7WBQLEWj1IHxpYT-Vmsa6ZJIugYS4Tpce3lnqkHvkmVPSn4MooEPOPLVosEwnTlNDPZKxSm8y3QYR1M6B8cfnSebr63L5UgoGJo-2tVO5olhyWzalBUmxpQEPLIs_op8aN4Z_AQXwXycT1ixGY8HBqu-Uqg-q374EMMZEfdNnwjd4uwJd2L6xmxtLMt9I3TihQIxVx&quot;);
+                                    "
+                                ></div>
+                                <div
+                                    class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 bg-cover bg-center"
+                                    data-alt="Portrait of a smiling woman"
+                                    style="
+                                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDWY3--Su-KzJrFyqCb6sUKTFzLGzQIl-VhCNMojboP1BEY_RNHLQ5kXz3u1b4ZTNRf7EAJCCaITIglNxd-JvO2T-pYzwNBVwA38NBy7MknZfRZpmn17blS4wOqmTpykw6e3WcrsUM_GS4D4ucsPOu_YMIIcP7f-j4lK8JPJLkM7_KeQeLFzUObWgfbVoylNpaaKK9-vBgTzV4l2xWdM_LaEzJcHMvTfJX_QGwH6-b-KOZQl8qUjFOSkbuJ3g3Sq_v9thx861xAri6e&quot;);
+                                    "
+                                ></div>
+                            </div>
+                            <p>
+                                Dipercaya oleh
+                                <span
+                                    class="font-bold text-text-main dark:text-white"
+                                    >200+ Pasien</span
+                                >
+                                bulan ini
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full relative">
+                        <!-- Image Frame with decorative elements -->
+                        <div
+                            class="relative z-10 rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] group"
+                        >
+                            <div
+                                class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500 z-10"
+                            ></div>
+                            <div
+                                class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                data-alt="Physiotherapist helping a patient with shoulder exercises"
+                                style="
+                                    background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCQT73u29PmhnrT8HsILftGe77FAnSdeMYLGo5tSffZut4aASwnmInx1KXOw8-WmXGps_5ItdlDgRsRQvihhnASg9-Fk4fkiZb0yiXtL8nLrkZfxHVNjxzYcynHRoraz2Z5EZ_l-V6WlcHb9OH0pRACclCzb9vCvgsXY-ZDStvXxvxAxXfp0fj-4X3ZB0vS4ELkPBl_k1X5IsX3ms36LaJAYK4SlPvUMfJBAyBUXwTBEVSIWPPRKIsczBcG1ZRzZd7Tuod-hUHCcmO9&quot;);
+                                "
+                            ></div>
+                        </div>
+                        <!-- Decorative Dots Pattern Behind Image -->
+                        <div
+                            class="absolute -bottom-8 -left-8 w-40 h-40 dot-pattern opacity-40 z-0"
+                        ></div>
+                        <div
+                            class="absolute -top-8 -right-8 w-32 h-32 border-2 border-dashed border-primary/30 rounded-full z-0 animate-[spin_10s_linear_infinite]"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Section -->
+        <section class="py-20 bg-white dark:bg-white/5 relative" id="services">
+            <div class="px-4 md:px-10 max-w-7xl mx-auto">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12"
+                >
+                    <div class="max-w-2xl">
+                        <h2
+                            class="text-[#111813] dark:text-white text-3xl font-bold leading-tight mb-4"
+                        >
+                            Penanganan Khusus
+                        </h2>
+                        <p
+                            class="text-gray-600 dark:text-gray-300 text-base leading-normal"
+                        >
+                            Kami menawarkan berbagai terapi yang disesuaikan
+                            dengan kebutuhan Anda, menggabungkan teknologi
+                            modern dengan teknik manual yang terbukti.
+                        </p>
+                    </div>
+                    <a
+                        class="text-primary font-bold hover:underline decoration-2 underline-offset-4 flex items-center gap-1"
+                        href="#"
+                    >
+                        Lihat Semua Layanan
+                        <span class="material-symbols-outlined text-sm"
+                            >arrow_forward</span
+                        >
+                    </a>
+                </div>
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                >
+                    <!-- Service 1 -->
+                    <div
+                        class="group flex flex-col gap-4 rounded-xl border border-[#dbe6df] dark:border-white/10 bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors"
+                    >
+                        <div
+                            class="size-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform"
+                        >
+                            <span class="material-symbols-outlined text-2xl"
+                                >back_hand</span
+                            >
+                        </div>
+                        <div>
+                            <h3
+                                class="text-[#111813] dark:text-white text-lg font-bold mb-2"
+                            >
+                                Terapi Manual
+                            </h3>
+                            <p
+                                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+                            >
+                                Terapi manual adalah terapi yang dilakukan
+                                dengan menggunakan tangan dan pergerakan tubuh
+                                untuk memobilisasi jaringan dan otot, mengurangi
+                                rasa sakit dan meningkatkan rentang gerak.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div
+                        class="group flex flex-col gap-4 rounded-xl border border-[#dbe6df] dark:border-white/10 bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors"
+                    >
+                        <div
+                            class="size-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform"
+                        >
+                            <span class="material-symbols-outlined text-2xl"
+                                >fitness_center</span
+                            >
+                        </div>
+                        <div>
+                            <h3
+                                class="text-[#111813] dark:text-white text-lg font-bold mb-2"
+                            >
+                                Rehabilitas Olahraga
+                            </h3>
+                            <p
+                                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+                            >
+                                Program latihan yang ditargetkan untuk membangun
+                                kembali kekuatan, memperbaiki imbang dan
+                                memulihkan kembali kegiatan olahraga dengan
+                                aman.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div
+                        class="group flex flex-col gap-4 rounded-xl border border-[#dbe6df] dark:border-white/10 bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors"
+                    >
+                        <div
+                            class="size-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform"
+                        >
+                            <span class="material-symbols-outlined text-2xl"
+                                >medical_services</span
+                            >
+                        </div>
+                        <div>
+                            <h3
+                                class="text-[#111813] dark:text-white text-lg font-bold mb-2"
+                            >
+                                Pemulihan Pasca Operasi
+                            </h3>
+                            <p
+                                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+                            >
+                                Program pemulihan yang komprehensif dirancang
+                                untuk membantu Anda meraih kembali fungsi dan
+                                kepercayaan penuh setelah operasi.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Service 4 -->
+                    <div
+                        class="group flex flex-col gap-4 rounded-xl border border-[#dbe6df] dark:border-white/10 bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors"
+                    >
+                        <div
+                            class="size-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform"
+                        >
+                            <span class="material-symbols-outlined text-2xl"
+                                >acupuncture</span
+                            >
+                        </div>
+                        <div>
+                            <h3
+                                class="text-[#111813] dark:text-white text-lg font-bold mb-2"
+                            >
+                                Dry Needling
+                            </h3>
+                            <p
+                                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+                            >
+                                Stimulasi otot untuk menghilangkan titik-titik
+                                linu dan meredakan tekanan kronis secara
+                                efektif.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Service 5 -->
+                    <div
+                        class="group flex flex-col gap-4 rounded-xl border border-[#dbe6df] dark:border-white/10 bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors"
+                    >
+                        <div
+                            class="size-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform"
+                        >
+                            <span class="material-symbols-outlined text-2xl"
+                                >accessibility_new</span
+                            >
+                        </div>
+                        <div>
+                            <h3
+                                class="text-[#111813] dark:text-white text-lg font-bold mb-2"
+                            >
+                                Koreksi Postur
+                            </h3>
+                            <p
+                                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+                            >
+                                Penilaian ergonomik dan rutinitas perkuatan
+                                untuk memperbaiki kebiasaan postur buruk.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Service 6 -->
+                    <div
+                        class="group flex flex-col gap-4 rounded-xl border border-[#dbe6df] dark:border-white/10 bg-background-light dark:bg-background-dark p-6 hover:border-primary/50 transition-colors"
+                    >
+                        <div
+                            class="size-12 rounded-full bg-white dark:bg-white/10 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform"
+                        >
+                            <span class="material-symbols-outlined text-2xl"
+                                >water_drop</span
+                            >
+                        </div>
+                        <div>
+                            <h3
+                                class="text-[#111813] dark:text-white text-lg font-bold mb-2"
+                            >
+                                Hidroterapi
+                            </h3>
+                            <p
+                                class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed"
+                            >
+                                Latihan berdampak rendah di dalam air untuk
+                                memudahkan pergerakan tanpa membebani
+                                persendian.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Process Section with Line Motif -->
+        <section
+            class="py-20 bg-background-dark text-white relative overflow-hidden"
+        >
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 opacity-5">
+                <svg class="w-full h-full" height="100%" width="100%">
+                    <pattern
+                        height="40"
+                        id="grid-pattern"
+                        patternunits="userSpaceOnUse"
+                        width="40"
+                        x="0"
+                        y="0"
+                    >
+                        <circle cx="2" cy="2" fill="#fff" r="1"></circle>
+                    </pattern>
+                    <rect
+                        fill="url(#grid-pattern)"
+                        height="100%"
+                        width="100%"
+                    ></rect>
+                </svg>
+            </div>
+            <div class="px-4 md:px-10 max-w-7xl mx-auto relative z-10">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                        Tahapan Pemulihan
+                    </h2>
+                    <p class="text-gray-400">
+                        Pendekatan otentik kami menghubungkan setiap tahapan
+                        perjalanan Anda, memastikan kemajuan yang konsisten.
+                    </p>
+                </div>
+                <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Connecting Line (Desktop) -->
+                    <div
+                        class="hidden md:block absolute top-8 left-0 w-full h-0.5 bg-gray-700/50 -z-10"
+                    ></div>
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center gap-4">
+                        <div
+                            class="size-16 rounded-full bg-background-dark border-4 border-primary flex items-center justify-center z-10"
+                        >
+                            <span class="text-xl font-bold text-white">01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-primary">Asesmen</h3>
+                        <p class="text-sm text-gray-400">
+                            Diagnosis mendetail mengenai kondisi dan riwayat
+                            kesehatan Anda.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center gap-4">
+                        <div
+                            class="size-16 rounded-full bg-background-dark border-4 border-gray-700 flex items-center justify-center z-10 group hover:border-primary transition-colors"
+                        >
+                            <span class="text-xl font-bold text-white">02</span>
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-white group-hover:text-primary transition-colors"
+                        >
+                            Perencanaan
+                        </h3>
+                        <p class="text-sm text-gray-400">
+                            Rencana perawatan khusus dengan target pemulihan
+                            yang jelas.
+                        </p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center gap-4">
+                        <div
+                            class="size-16 rounded-full bg-background-dark border-4 border-gray-700 flex items-center justify-center z-10 group hover:border-primary transition-colors"
+                        >
+                            <span class="text-xl font-bold text-white">03</span>
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-white group-hover:text-primary transition-colors"
+                        >
+                            Terapi
+                        </h3>
+                        <p class="text-sm text-gray-400">
+                            Sesi langsung dan latihan terarah.
+                        </p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center text-center gap-4">
+                        <div
+                            class="size-16 rounded-full bg-background-dark border-4 border-gray-700 flex items-center justify-center z-10 group hover:border-primary transition-colors"
+                        >
+                            <span class="text-xl font-bold text-white">04</span>
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-white group-hover:text-primary transition-colors"
+                        >
+                            Pemeliharaan
+                        </h3>
+                        <p class="text-sm text-gray-400">
+                            Strategi jangka panjang untuk mencegah kembali.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Testimonials -->
+        <section
+            class="py-20 bg-background-light dark:bg-background-dark"
+            id="testimonials"
+        >
+            <div class="px-4 md:px-10 max-w-7xl mx-auto">
+                <h2
+                    class="text-[#111813] dark:text-white text-3xl font-bold leading-tight mb-12 text-center"
+                >
+                    Cerita Pasien
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Story 1 -->
+                    <div
+                        class="bg-white dark:bg-white/5 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-6"
+                    >
+                        <div class="flex gap-1 text-primary">
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "I had chronic back pain for years. The team at
+                            Fisioterapi didn't just treat the pain, they found
+                            the root cause. I'm back to running marathons!"
+                        </p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div
+                                class="size-10 rounded-full bg-gray-200 bg-cover bg-center"
+                                data-alt="Portrait of Michael"
+                                style="
+                                    background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuB1VSBzycmcQ8exutTfSciEqfMyfQx39QRFejouQvcFIn9voa4itEM2kHpy32gNBSdXm1YjKsG949u9kT-2oBQ21Mq9S72qx1zf2yfyaEazelWXCOLy-BSLVjh9Rv3Ina5malmN6JEOLmPvvbc8djUK2NdMLjBjg0j9o-oD4gbaegwdrXnWaYV8NJ4JiS8F1R3ih6gwAV45R-DbVGz7UJagfx8H2LCruccTJhcbvdHGrF3o3jRi-qdSibajBR2nCO2lxIwyTaKN2J-M&quot;);
+                                "
+                            ></div>
+                            <div>
+                                <p
+                                    class="font-bold text-text-main dark:text-white text-sm"
+                                >
+                                    Michael R.
+                                </p>
+                                <p class="text-xs text-gray-500">
+                                    Marathon Runner
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Story 2 -->
+                    <div
+                        class="bg-white dark:bg-white/5 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-6"
+                    >
+                        <div class="flex gap-1 text-primary">
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "The post-op care was incredible. They were patient,
+                            knowledgeable, and the facility is top-notch. Highly
+                            recommended."
+                        </p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div
+                                class="size-10 rounded-full bg-gray-200 bg-cover bg-center"
+                                data-alt="Portrait of Sarah"
+                                style="
+                                    background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAsHvsuaF2o7Zwn0DUTahc2fmPj0ezEYGBfCQNXjj7dI_OTUcuC6XuwvkcMdV82uxjwKE9R_wumU-6ciZgS2dfMwtRgXDUuHvTITyhPAr8lS2Tqglf_bb8MKCB_86RCQT6B8Dw4Dla1colL2nRNpGakGK_VHsxkwz0kDywF7H9jjas734LZqVAduPfXXzHJpxjmbQcPPZPv49O-WAVXrnwuvdan2WIODob-7qCmoZWljAPvRHmCXXzCZAebYUP4zVxQoLFhQF_AW_fj&quot;);
+                                "
+                            ></div>
+                            <div>
+                                <p
+                                    class="font-bold text-text-main dark:text-white text-sm"
+                                >
+                                    Sarah L.
+                                </p>
+                                <p class="text-xs text-gray-500">Teacher</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Story 3 -->
+                    <div
+                        class="bg-white dark:bg-white/5 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex flex-col gap-6"
+                    >
+                        <div class="flex gap-1 text-primary">
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                            <span class="material-symbols-outlined text-lg"
+                                >star</span
+                            >
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 italic">
+                            "Professional and friendly. The authentic approach
+                            to healing made me feel like a person, not just a
+                            number."
+                        </p>
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div
+                                class="size-10 rounded-full bg-gray-200 bg-cover bg-center"
+                                data-alt="Portrait of David"
+                                style="
+                                    background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBFj-JKIE1NH4bzCwzVarZfIOXbLIgBFgCHbjmfe4wR5m653VKTXA43q9WlAOG5Bmau8Cyg50UyUpbTp3B47KS7mGrCFILXzAK67HXAuOIYP4yr0AvAWHD1foWyGtXeWqKHILDS3upzVowyFY3XOdKEfgPFkTgm2gbWRIuv2bNZznA_O1BFwlggYfQIj4y-QTqhMWhMGPWmQZ3l-WgyKYV0aFycd20AnJO7tnfKKJBTymzrA7d-UJ9uBdovomTjZw8OwMbzA3gONCeW&quot;);
+                                "
+                            ></div>
+                            <div>
+                                <p
+                                    class="font-bold text-text-main dark:text-white text-sm"
+                                >
+                                    David K.
+                                </p>
+                                <p class="text-xs text-gray-500">Architect</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Appointment Section -->
+        <section
+            class="py-20 relative bg-white dark:bg-background-dark overflow-hidden"
+        >
+            <!-- SVG Line decoration -->
+            <svg
+                class="absolute bottom-0 left-0 w-full h-24 text-primary opacity-20 pointer-events-none"
+                fill="none"
+                preserveaspectratio="none"
+                viewbox="0 0 1200 100"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M0 50 C200 20 400 80 600 50 C800 20 1000 80 1200 50"
+                    stroke="currentColor"
+                    stroke-width="2"
+                ></path>
+            </svg>
+            <div class="px-4 md:px-10 max-w-4xl mx-auto relative z-10">
+                <div
+                    class="bg-background-light dark:bg-white/5 rounded-2xl p-8 md:p-12 border border-gray-200 dark:border-white/10 shadow-xl"
+                >
+                    <div class="text-center mb-10">
+                        <h2
+                            class="text-3xl font-bold text-text-main dark:text-white mb-2"
+                        >
+                            Siap untuk merasa lebih baik?
+                        </h2>
+                        <p class="text-gray-600 dark:text-gray-300">
+                            Reservasi sekarang dan dapatkan langkah pertama
+                            untuk pemulihan.
+                        </p>
+                    </div>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-sm font-bold text-text-main dark:text-white"
+                                    >Nama Lengkap</label
+                                >
+                                <input
+                                    class="w-full h-12 rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-white/10 px-4 focus:border-primary focus:ring-primary dark:text-white"
+                                    placeholder="John Doe"
+                                    type="text"
+                                />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-sm font-bold text-text-main dark:text-white"
+                                    >Nomor Telepon</label
+                                >
+                                <input
+                                    class="w-full h-12 rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-white/10 px-4 focus:border-primary focus:ring-primary dark:text-white"
+                                    placeholder="(555) 123-4567"
+                                    type="tel"
+                                />
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-sm font-bold text-text-main dark:text-white"
+                                    >Jenis Layanan</label
+                                >
+                                <select
+                                    class="w-full h-12 rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-white/10 px-4 focus:border-primary focus:ring-primary dark:text-white"
+                                >
+                                    <option>Konsultasi Umum</option>
+                                    <option>Massage Olahraga</option>
+                                    <option>Fisioterapi</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label
+                                    class="text-sm font-bold text-text-main dark:text-white"
+                                    >Preferred Date</label
+                                >
+                                <input
+                                    class="w-full h-12 rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-white/10 px-4 focus:border-primary focus:ring-primary dark:text-white"
+                                    type="date"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label
+                                class="text-sm font-bold text-text-main dark:text-white"
+                                >Deskripsi keluhan anda (Opsional)</label
+                            >
+                            <textarea
+                                class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-white/10 p-4 focus:border-primary focus:ring-primary dark:text-white"
+                                placeholder="Briefly describe your pain or injury..."
+                                rows="3"
+                            ></textarea>
+                        </div>
+                        <button
+                            class="w-full h-12 bg-primary hover:bg-[#0fd650] text-background-dark font-bold rounded-lg transition-colors text-lg shadow-lg"
+                            type="button"
+                        >
+                            Konfirmasi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer
+            class="bg-background-dark text-white pt-20 pb-10 border-t border-gray-800"
+        >
+            <div class="px-4 md:px-10 max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                    <!-- Brand -->
+                    <div class="col-span-1 md:col-span-1 flex flex-col gap-6">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="size-8 flex items-center justify-center bg-primary rounded-lg text-background-dark"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >vital_signs</span
+                                >
+                            </div>
+                            <h2 class="text-lg font-bold">Fisioterapi</h2>
+                        </div>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Authentic, personalized physiotherapy services
+                            designed to help you move better and live pain-free.
+                        </p>
+                        <div class="flex gap-4">
+                            <a
+                                class="size-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-colors"
+                                href="#"
+                            >
+                                <span class="material-symbols-outlined text-sm"
+                                    >public</span
+                                >
+                            </a>
+                            <a
+                                class="size-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-background-dark transition-colors"
+                                href="#"
+                            >
+                                <span class="material-symbols-outlined text-sm"
+                                    >mail</span
+                                >
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Links -->
+                    <div class="col-span-1">
+                        <h3 class="font-bold mb-6">Company</h3>
+                        <ul class="flex flex-col gap-3 text-sm text-gray-400">
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >About Us</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Our Team</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Careers</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Contact</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Services -->
+                    <div class="col-span-1">
+                        <h3 class="font-bold mb-6">Layanan</h3>
+                        <ul class="flex flex-col gap-3 text-sm text-gray-400">
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Terapi Manual</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Rehabilitasi Olahraga</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Rehabilitasi Pasca Operasi</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    class="hover:text-primary transition-colors"
+                                    href="#"
+                                    >Dry Needling</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="col-span-1">
+                        <h3 class="font-bold mb-6">Contact</h3>
+                        <ul class="flex flex-col gap-4 text-sm text-gray-400">
+                            <li class="flex items-start gap-3">
+                                <span
+                                    class="material-symbols-outlined text-primary mt-0.5"
+                                    >location_on</span
+                                >
+                                <span
+                                    >123 Recovery Lane, <br />Health City, HC
+                                    90210</span
+                                >
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span
+                                    class="material-symbols-outlined text-primary"
+                                    >call</span
+                                >
+                                <span>(555) 123-4567</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <span
+                                    class="material-symbols-outlined text-primary"
+                                    >schedule</span
+                                >
+                                <span>Mon - Sat: 8:00 AM - 7:00 PM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div
+                    class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500"
+                >
+                    <p>© 2023 Fisioterapi. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a class="hover:text-white transition-colors" href="#"
+                            >Privacy Policy</a
+                        >
+                        <a class="hover:text-white transition-colors" href="#"
+                            >Terms of Service</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
